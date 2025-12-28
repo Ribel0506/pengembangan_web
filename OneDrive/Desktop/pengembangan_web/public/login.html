@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Kafe Bhinneka</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .demo-info {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #0d47a1;
+        }
+
+        .demo-info strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .demo-cred {
+            background: white;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>☕ Kafe Bhinneka</h1>
+            <p>Sistem Manajemen Pesanan</p>
+        </div>
+
+        <div class="demo-info">
+            <strong>Demo Credentials:</strong>
+            <div class="demo-cred">Admin: admin / admin123</div>
+            <div class="demo-cred">Kasir: kasir1 / kasir123</div>
+            <div class="demo-cred">Customer: pelanggan1 / password123</div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">Login</button>
+        </form>
+
+        <div class="footer-text">
+            © 2025 Kafe Bhinneka. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            console.clear();
+            console.log('═'.repeat(80));
+            console.log('🚀 [LOGIN FORM] FORM SUBMISSION STARTED');
+            console.log('═'.repeat(80));
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            const loginBtn = document.getElementById('loginBtn');
+
+            console.log('1️⃣ FORM DATA:');
+            console.log('   username:', JSON.stringify(username));
+            console.log('   password:', password ? '(set)' : '(empty)');
+
+            loginBtn.classList.add('loading');
+            loginBtn.textContent = 'Memproses...';
+
+            try {
+                console.log('2️⃣ SENDING REQUEST:');
+                console.log('   POST /api/login');
+                console.log('   Body:', JSON.stringify({ username, password }));
+                
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                console.log('3️⃣ RESPONSE RECEIVED:');
+                console.log('   Status:', response.status);
+                console.log('   Content-Type:', response.headers.get('content-type'));
+
+                const data = await response.json();
+
+                console.log('4️⃣ RESPONSE DATA:');
+                console.log('   data:', data);
+                console.log('   success:', data.success);
+                console.log('   redirect:', data.redirect);
+                console.log('   message:', data.message);
+
+                if (data.success) {
+                    console.log('5️⃣ LOGIN SUCCESS:');
+                    console.log('   Will redirect to:', data.redirect);
+                    console.log('   Redirect value type:', typeof data.redirect);
+                    
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = data.message;
+
+                    setTimeout(() => {
+                        const redirectUrl = data.redirect || '/dashboard';
+                        console.log('6️⃣ PERFORMING REDIRECT:');
+                        console.log('   Final redirect URL:', redirectUrl);
+                        console.log('═'.repeat(80) + '\n');
+                        
+                        window.location.href = redirectUrl;
+                    }, 1500);
+                } else {
+                    console.log('5️⃣ LOGIN FAILED:');
+                    console.log('   Error message:', data.message);
+                    console.log('═'.repeat(80) + '\n');
+                    
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = data.message;
+                    loginBtn.classList.remove('loading');
+                    loginBtn.textContent = 'Login';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Terjadi kesalahan. Silakan coba lagi.';
+                loginBtn.classList.remove('loading');
+                loginBtn.textContent = 'Login';
+            }
+        });
+
+        // Check if already logged in
+        fetch('/api/check-session')
+            .then(res => res.json())
+            .then(data => {
+                if (data.loggedIn) {
+                    // Redirect based on role
+                    let redirectUrl = '/dashboard-pelanggan';
+                    if (data.user.role === 'admin') {
+                        redirectUrl = '/dashboard-admin';
+                    } else if (data.user.role === 'kasir') {
+                        redirectUrl = '/dashboard-kasir';
+                    }
+                    window.location.href = redirectUrl;
+                }
+            });
+    </script>
+</body>
+</html>
